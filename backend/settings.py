@@ -31,7 +31,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
-    "ecommerce-lp5i.onrender.com",
+    "ecommerce-1p5i.onrender.com",
 ]
 
 
