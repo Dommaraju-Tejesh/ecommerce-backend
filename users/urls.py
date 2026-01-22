@@ -1,6 +1,7 @@
 from django.urls import path
-from .views import registerUser
+from .views import getUserProfile, register_user
 
 urlpatterns = [
-    path("", registerUser, name="register"),
+    path('register/', register_user, name='register'),
+    path('profile/', getUserProfile, name='user-profile'),
 ]
