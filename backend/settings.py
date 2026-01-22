@@ -31,7 +31,12 @@ DEBUG = True
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
-    "ecommerce-1p5i.onrender.com",
+    "ecommerce-backend-ip7e.onrender.com",
+]
+
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://ecommerce-backend-ip7e.onrender.com",
 ]
 
 
