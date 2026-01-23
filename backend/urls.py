@@ -9,7 +9,7 @@ urlpatterns = [
     path("api/products/", include("products.urls")),
 
     # USERS
-    path("api/users/register/", include("users.urls")),
-    path("api/users/login/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
-    path("api/users/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+    path("api/users/", include("users.urls")),
+    path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
+    path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
 ]
