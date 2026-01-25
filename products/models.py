@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from cloudinary.models import CloudinaryField
 
 
 class Product(models.Model):
@@ -7,7 +8,7 @@ class Product(models.Model):
         User, on_delete=models.SET_NULL, null=True, blank=True
     )
     name = models.CharField(max_length=200)
-    image = models.ImageField(null=True, blank=True)
+    image = CloudinaryField('image', null=True, blank=True)
     brand = models.CharField(max_length=200, blank=True)
     category = models.CharField(max_length=200, blank=True)
     description = models.TextField(blank=True)
