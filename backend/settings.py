@@ -5,7 +5,6 @@ from datetime import timedelta
 import dj_database_url
 import cloudinary
 
-
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -31,8 +30,9 @@ INSTALLED_APPS = [
     'corsheaders',
     'rest_framework',
 
-    'cloudinary',
+    # ✅ VERY IMPORTANT ORDER
     'cloudinary_storage',
+    'cloudinary',
 
     'users',
     'products',
@@ -80,9 +80,15 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
+
+# ================= STATIC =================
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+
+
+# ================= CLOUDINARY (MEDIA) =================
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
 CLOUDINARY_STORAGE = {
     'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME'),
@@ -96,10 +102,10 @@ cloudinary.config(
     api_secret=os.getenv('CLOUDINARY_API_SECRET'),
 )
 
-DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
-MEDIA_URL = '/media/'
+# ❌ REMOVE MEDIA_URL (not needed with cloudinary)
 
 
+# ================= REST =================
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -111,6 +117,7 @@ SIMPLE_JWT = {
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
     'AUTH_HEADER_TYPES': ('Bearer',),
 }
+
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
