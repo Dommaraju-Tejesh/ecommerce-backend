@@ -7,7 +7,8 @@ whitenoise==6.11.0
 dj-database-url==3.1.0
 python-dotenv==1.2.1
 psycopg2-binary==2.9.11
-Pillow
+Pillow==10.4.0
+
 
 asgiref==3.11.0
 sqlparse==0.5.5
