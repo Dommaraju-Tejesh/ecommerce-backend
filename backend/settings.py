@@ -1,12 +1,10 @@
-
-
-
 from pathlib import Path
 import os
 from dotenv import load_dotenv
 from datetime import timedelta
 import dj_database_url
 import cloudinary
+from corsheaders.defaults import default_headers
 
 load_dotenv()
 
@@ -17,9 +15,9 @@ DEBUG = os.getenv("DEBUG") == "True"
 
 ALLOWED_HOSTS = ["*"]
 
+# ✅ IMPORTANT — NEW DOMAIN
 CSRF_TRUSTED_ORIGINS = [
-    "https://ecommerce-backend-ip7e.onrender.com",
-    "https://ecommerce-frontend-zeta-eight.vercel.app",
+    "https://tejesh-shop.vercel.app",
 ]
 
 INSTALLED_APPS = [
@@ -33,7 +31,6 @@ INSTALLED_APPS = [
     'corsheaders',
     'rest_framework',
 
-    # ✅ VERY IMPORTANT ORDER
     'cloudinary_storage',
     'cloudinary',
 
@@ -90,7 +87,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 
-# ================= CLOUDINARY (MEDIA) =================
+# ================= CLOUDINARY =================
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
 CLOUDINARY_STORAGE = {
@@ -104,8 +101,6 @@ cloudinary.config(
     api_key=os.getenv('CLOUDINARY_API_KEY'),
     api_secret=os.getenv('CLOUDINARY_API_SECRET'),
 )
-
-# ❌ REMOVE MEDIA_URL (not needed with cloudinary)
 
 
 # ================= REST =================
@@ -122,9 +117,11 @@ SIMPLE_JWT = {
 }
 
 
+# ================= CORS (CRITICAL FIX) =================
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
-    "https://ecommerce-frontend-zeta-eight.vercel.app",
+    "https://tejesh-shop.vercel.app",
 ]
 
+CORS_ALLOW_HEADERS = list(default_headers)
 CORS_ALLOW_CREDENTIALS = True
